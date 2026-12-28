@@ -26,7 +26,7 @@ jobs:
         run: npm ci
 
       - name: audit-ci (moderate+) - production only
-        run: npx --yes audit-ci --config audit-ci.jsonc --moderate --production
+        run: npx --yes audit-ci@^8 --config audit-ci.jsonc
 
       - name: Check for known vulnerabilities
         run: |

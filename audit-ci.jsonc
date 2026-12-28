@@ -13,7 +13,7 @@
   // upstream SDK finally updates its own pinned deps, the corresponding entry below
   // should come out of this list, not just get silently re-added by a future audit fix.
   "moderate": true,
-  "production": true,
+  "skip-dev": true,
   "allowlist": [
     // @grpc/grpc-js — via @drift-labs/sdk. Fix requires @drift-labs/sdk@2.141.0, a
     // semver-major bump needing Node >=24 (this repo targets Node 22) — not a safe

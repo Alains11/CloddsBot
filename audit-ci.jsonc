@@ -13,7 +13,7 @@
   // upstream SDK finally updates its own pinned deps, the corresponding entry below
   // should come out of this list, not just get silently re-added by a future audit fix.
   "moderate": true,
-  "production": true,
+  "skip-dev": true,
   "allowlist": [
     // @grpc/grpc-js — via @drift-labs/sdk. Fix requires @drift-labs/sdk@2.141.0, a
     // semver-major bump needing Node >=24 (this repo targets Node 22) — not a safe
@@ -36,6 +36,9 @@
     "GHSA-jggg-4jg4-v7c6",
     "GHSA-wcpc-wj8m-hjx6",
     "GHSA-f38q-mgvj-vph7",
+    // Same protobufjs 6.x tree (libsignal/baileys6, onnx-proto/xenova); no 6.x fix,
+    // fixed only in 7.6.6/8.8 — forcing major not vetted, same rationale as above.
+    "GHSA-vr58-973w-rrxh",
 
     // uuid — v3/v5/v6 buffer-bounds check (the v4 generator is unaffected). Verified
     // node-cron's own source only calls uuid.v4() (scheduled-task.js, storage.js).
